@@ -6,6 +6,8 @@ Ce projet personnel s'inscrit dans une démarche de reconversion professionnelle
 
 Il vise à mettre en pratique les différentes étapes d'un projet d'analyse de données, depuis l'examen des données brutes jusqu'à l'interprétation critique des résultats.
 
+**Consulter le projet :** [Notebook d'analyse complet](notebooks/analyse_consultations.ipynb)
+
 ## 2. Problématique
 
 Comment évaluer et améliorer la qualité d'un jeu de données médicales synthétiques afin de le rendre exploitable pour une analyse statistique, tout en garantissant la cohérence, la traçabilité et la reproductibilité des traitements et en identifiant les limites des résultats obtenus ?
@@ -63,12 +65,25 @@ Les traitements ont notamment permis :
 
 L'analyse porte sur les 3 239 consultations enregistrées en 2025.
 
-Elle met notamment en évidence :
+Les principaux résultats sont les suivants :
 
-- Des différences de délais d'attente selon le niveau d'urgence.
-- Le rôle de la répartition des niveaux d'urgence dans les différences de délais moyens entre les services.
-- Des associations entre les symptômes, les services et les niveaux d'urgence.
-- Une forte atténuation de certaines corrélations après stratification par niveau d'urgence.
+- Une moyenne de 8,87 consultations par jour.
+- Un délai d'attente moyen de 57,21 minutes, contre 51,20 minutes après exclusion des 36 valeurs atypiques.
+- Des délais moyens allant de 80,29 minutes pour le niveau d'urgence Low à 7,61 minutes pour le niveau Critical, hors valeurs atypiques.
+- Des différences de délais moyens entre les services largement associées à leur répartition des niveaux d'urgence.
+- Des associations structurées entre les familles de symptômes, les services médicaux et les niveaux d'urgence.
+
+L'analyse des corrélations de Pearson, réalisée sur les 3 203 consultations sans délai atypique, met en évidence trois associations linéaires principales :
+
+| Variables | Corrélation globale |
+|---|---:|
+| Fréquence cardiaque / SpO₂ | -0,71 |
+| Fréquence cardiaque / Délai d'attente | -0,68 |
+| SpO₂ / Délai d'attente | +0,48 |
+
+Après stratification par niveau d'urgence, ces coefficients sont compris entre -0,06 et +0,11.
+
+Cette forte atténuation souligne l'importance de prendre en compte la structure des données et les facteurs de confusion avant d'interpréter des corrélations globales.
 
 ### Visualisations principales
 
@@ -122,23 +137,25 @@ Les associations statistiques observées ne permettent pas d'établir des relati
 ```text
 analyse_consultations_medicales/
 ├── data/
+│   ├── LICENSE.md
 │   ├── raw_patient_visits.csv
 │   └── patient_visits_clean.csv
 ├── notebooks/
-│   ├── apprentissage_nettoyage.ipynb
 │   └── analyse_consultations.ipynb
-├── presentation/
 ├── visualisations/
+│   ├── 01_evolution_consultations.png
+│   ├── 02_distribution_delais.png
+│   ├── 03_delais_par_urgence.png
+│   └── 04_matrice_correlation.png
 ├── .gitignore
 ├── .python-version
+├── LICENSE
 ├── pyproject.toml
 ├── uv.lock
 └── README.md
 ```
 
-Le notebook `apprentissage_nettoyage.ipynb` retrace les premières étapes d'apprentissage et d'expérimentation.
-
-Le notebook `analyse_consultations.ipynb` constitue le livrable principal. Il présente l'ensemble de la démarche d'analyse dans un ordre structuré et documenté.
+Le notebook [analyse_consultations.ipynb](notebooks/analyse_consultations.ipynb) constitue le livrable principal du projet. Il présente l'ensemble de la démarche, depuis l'audit des données brutes jusqu'à l'interprétation critique des résultats.
 
 ## 9. Installation et reproductibilité
 
