@@ -179,3 +179,14 @@ Le notebook a été réexécuté dans un environnement virtuel indépendant de l
 - Interprétation critique des résultats.
 - Gestion des environnements et des dépendances avec uv.
 - Documentation et reproductibilité d'un projet d'analyse.
+
+## 11. Licences
+
+Ce projet distingue deux périmètres de licence :
+
+- **Code Python et documentation originale du projet** : [licence MIT](LICENSE).
+- **Données brutes et données nettoyées** : [licence CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+Les données provenant du jeu de données Synthetic Healthcare Triage Dataset et leurs adaptations ne sont pas couvertes par la licence MIT.
+
+Les informations relatives à leur origine, à leur attribution et aux transformations réalisées sont détaillées dans le fichier [data/LICENSE.md](data/LICENSE.md).
