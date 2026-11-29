@@ -70,6 +70,32 @@ Elle met notamment en évidence :
 - Des associations entre les symptômes, les services et les niveaux d'urgence.
 - Une forte atténuation de certaines corrélations après stratification par niveau d'urgence.
 
+### Visualisations principales
+
+#### Évolution temporelle des consultations
+
+![Évolution quotidienne des consultations](visualisations/01_evolution_consultations.png)
+
+La moyenne mobile sur sept jours permet de lisser les fluctuations quotidiennes et de mieux apprécier l'évolution du volume de consultations. Une seule année d'observation ne permet toutefois pas d'établir une saisonnalité.
+
+#### Distribution des délais d'attente
+
+![Distribution des délais d'attente](visualisations/02_distribution_delais.png)
+
+L'identification de 36 valeurs atypiques permet de distinguer la distribution globale des délais de celle des délais non atypiques. Ces valeurs sont conservées dans le jeu de données et signalées par une variable dédiée.
+
+#### Délais d'attente par niveau d'urgence
+
+![Délais d'attente par niveau d'urgence](visualisations/03_delais_par_urgence.png)
+
+Les distributions mettent en évidence des différences marquées de délais d'attente selon le niveau d'urgence. Ces différences décrivent les caractéristiques des données synthétiques étudiées.
+
+#### Corrélations entre les variables quantitatives
+
+![Matrice de corrélation](visualisations/04_matrice_correlation.png)
+
+Certaines corrélations globales entre la fréquence cardiaque, la saturation en oxygène et le délai d'attente sont particulièrement marquées. L'analyse complémentaire par niveau d'urgence montre une forte atténuation de ces associations.
+
 ## 6. Limites
 
 Les données étant synthétiques, les résultats décrivent les caractéristiques du jeu de données étudié et ne peuvent pas être généralisés à une population réelle.
